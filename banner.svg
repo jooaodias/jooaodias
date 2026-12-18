@@ -1,13 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 200" width="100%" fill="none">
+  <style>
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-220px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateX(860px); opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s step-end infinite;
+    }
+    .status-dot {
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+    .top-shimmer {
+      animation: shimmer 6.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-blink, .status-dot, .top-shimmer {
+        animation: none;
+      }
+    }
+  </style>
+
   <defs>
+    <clipPath id="cardClip">
+      <rect width="840" height="200" rx="14" />
+    </clipPath>
     <radialGradient id="tealGlow" cx="85%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.16" />
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18">
+        <animate attributeName="stop-opacity" values="0.12;0.22;0.12" dur="6s" repeatCount="indefinite" />
+      </stop>
       <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.04" />
       <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#5eead4" stop-opacity="0.3" />
+      <stop offset="0%" stop-color="#0b1120" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.9" />
       <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
     </linearGradient>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -15,19 +51,26 @@
     </pattern>
   </defs>
 
-  <!-- Canvas -->
-  <rect width="840" height="200" rx="14" fill="#0b1120" />
-  <rect width="840" height="200" rx="14" fill="url(#dotGrid)" opacity="0.55" />
-  <rect width="840" height="200" rx="14" fill="url(#tealGlow)" />
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas -->
+    <rect width="840" height="200" fill="#0b1120" />
+    <rect width="840" height="200" fill="url(#dotGrid)" opacity="0.55" />
+    <rect width="840" height="200" fill="url(#tealGlow)" />
+
+    <!-- Animated top accent shimmer -->
+    <rect x="0" y="0" width="200" height="2" fill="url(#accentLine)" class="top-shimmer" />
+  </g>
+
+  <!-- Card border -->
   <rect x="0.75" y="0.75" width="838.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5" />
 
-  <!-- Top accent bar -->
-  <rect x="36" y="0" width="180" height="2" rx="1" fill="url(#accentLine)" />
-
-  <!-- Status Pill -->
+  <!-- Status Pill with pulsing live dot -->
   <rect x="36" y="30" width="278" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-  <circle cx="52" cy="43" r="4" fill="#2dd4bf" />
-  <circle cx="52" cy="43" r="7" fill="#2dd4bf" opacity="0.2" />
+  <circle cx="52" cy="43" r="4" fill="#2dd4bf" opacity="0.3">
+    <animate attributeName="r" values="4;9;4" dur="2.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.35;0;0.35" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="52" cy="43" r="4" fill="#2dd4bf" class="status-dot" />
   <text x="66" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#5eead4" letter-spacing="0.2">
     Currently @ Mercado Pago · Brazil
   </text>
@@ -60,7 +103,7 @@
   <rect x="580" y="34" width="224" height="132" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#1e293b" stroke-width="1" />
   <circle cx="598" cy="52" r="3.5" fill="#334155" />
   <circle cx="610" cy="52" r="3.5" fill="#334155" />
-  <circle cx="622" cy="52" r="3.5" fill="#2dd4bf" opacity="0.8" />
+  <circle cx="622" cy="52" r="3.5" fill="#2dd4bf" class="status-dot" />
   <text x="786" y="55" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">
     profile.ts
   </text>
@@ -76,6 +119,6 @@
     langs: <tspan fill="#cbd5e1">pt-BR · en-US</tspan>
   </text>
   <text x="598" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">
-    portfolio-joao-dias.vercel.app
+    portfolio-joao-dias.vercel.app<tspan fill="#2dd4bf" class="cursor-blink">_</tspan>
   </text>
 </svg>
