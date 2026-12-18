@@ -1,32 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 200" width="100%" fill="none">
   <style>
-    @keyframes blink {
+    @keyframes blinkBlock {
       0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+      50%, 100% { opacity: 0.1; }
     }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-    @keyframes shimmer {
-      0% { transform: translateX(-220px); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.9; }
-      100% { transform: translateX(860px); opacity: 0; }
-    }
-    .cursor-blink {
-      animation: blink 1.1s step-end infinite;
-    }
-    .status-dot {
-      animation: pulseDot 2.8s ease-in-out infinite;
-    }
-    .top-shimmer {
-      animation: shimmer 6.5s ease-in-out infinite;
+    .cursor-block {
+      animation: blinkBlock 1s step-end infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .cursor-blink, .status-dot, .top-shimmer {
-        animation: none;
-      }
+      .cursor-block { animation: none; }
     }
   </style>
 
@@ -34,20 +16,25 @@
     <clipPath id="cardClip">
       <rect width="840" height="200" rx="14" />
     </clipPath>
-    <radialGradient id="tealGlow" cx="85%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18">
-        <animate attributeName="stop-opacity" values="0.12;0.22;0.12" dur="6s" repeatCount="indefinite" />
+    <radialGradient id="tealGlow" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.24">
+        <animate attributeName="stop-opacity" values="0.14;0.28;0.14" dur="4s" repeatCount="indefinite" />
       </stop>
-      <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.04" />
+      <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.06" />
       <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0b1120" stop-opacity="0" />
-      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#5eead4" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.18" />
     </linearGradient>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#1e293b" opacity="0.85" />
+      <circle cx="2" cy="2" r="1" fill="#1e293b" opacity="0.9" />
     </pattern>
   </defs>
 
@@ -57,35 +44,53 @@
     <rect width="840" height="200" fill="url(#dotGrid)" opacity="0.55" />
     <rect width="840" height="200" fill="url(#tealGlow)" />
 
-    <!-- Animated top accent shimmer -->
-    <rect x="0" y="0" width="200" height="2" fill="url(#accentLine)" class="top-shimmer" />
+    <!-- Animated flowing waves (seamless 840px loop) -->
+    <g opacity="0.55">
+      <path d="M 0 168 Q 210 142 420 168 T 840 168 T 1260 168 T 1680 168 L 1680 205 L 0 205 Z" fill="url(#waveGrad1)">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-840 0" dur="9s" repeatCount="indefinite" />
+      </path>
+      <path d="M 0 176 Q 210 194 420 176 T 840 176 T 1260 176 T 1680 176 L 1680 205 L 0 205 Z" fill="url(#waveGrad2)">
+        <animateTransform attributeName="transform" type="translate" from="-840 0" to="0 0" dur="13s" repeatCount="indefinite" />
+      </path>
+    </g>
   </g>
 
   <!-- Card border -->
   <rect x="0.75" y="0.75" width="838.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5" />
 
-  <!-- Status Pill with pulsing live dot -->
-  <rect x="36" y="30" width="278" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-  <circle cx="52" cy="43" r="4" fill="#2dd4bf" opacity="0.3">
-    <animate attributeName="r" values="4;9;4" dur="2.8s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0.35;0;0.35" dur="2.8s" repeatCount="indefinite" />
+  <!-- Status Pill with visible radar pulse -->
+  <rect x="36" y="28" width="278" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <circle cx="52" cy="41" r="4" stroke="#2dd4bf" stroke-width="1.5" fill="none">
+    <animate attributeName="r" values="4;11" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.85;0" dur="2s" repeatCount="indefinite" />
   </circle>
-  <circle cx="52" cy="43" r="4" fill="#2dd4bf" class="status-dot" />
-  <text x="66" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#5eead4" letter-spacing="0.2">
+  <circle cx="52" cy="41" r="4" fill="#2dd4bf" />
+  <text x="66" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#5eead4" letter-spacing="0.2">
     Currently @ Mercado Pago · Brazil
   </text>
 
-  <!-- Name & Role -->
-  <text x="36" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f1f5f9" letter-spacing="-0.6">
+  <!-- Name -->
+  <text x="36" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f1f5f9" letter-spacing="-0.6">
     João Vitor Aleixo
   </text>
-  <text x="36" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">
-    Front End Software Engineer · Fintech &amp; Full Stack
+
+  <!-- Rotating animated role subtitles (every 3.5s) -->
+  <text x="36" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#cbd5e1" opacity="1">
+    Front End Software Engineer · Fintech @ Mercado Pago
+    <animate attributeName="opacity" values="1;1;0;0;0;0;1" keyTimes="0;0.28;0.33;0.66;0.95;0.99;1" dur="10.5s" repeatCount="indefinite" />
+  </text>
+  <text x="36" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#5eead4" opacity="0">
+    Building AI-powered apps with RAG, pgvector &amp; SSE
+    <animate attributeName="opacity" values="0;0;1;1;0;0;0" keyTimes="0;0.31;0.35;0.62;0.67;0.99;1" dur="10.5s" repeatCount="indefinite" />
+  </text>
+  <text x="36" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#cbd5e1" opacity="0">
+    Full Stack Engineering · React, Next.js, TypeScript &amp; Node.js
+    <animate attributeName="opacity" values="0;0;0;0;1;1;0" keyTimes="0;0.64;0.66;0.67;0.70;0.96;1" dur="10.5s" repeatCount="indefinite" />
   </text>
 
   <!-- Bottom Stack Strip -->
-  <line x1="36" y1="150" x2="540" y2="150" stroke="#1e293b" stroke-width="1" />
-  <text x="36" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94a3b8">
+  <line x1="36" y1="148" x2="540" y2="148" stroke="#1e293b" stroke-width="1" />
+  <text x="36" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94a3b8">
     <tspan fill="#2dd4bf">React</tspan>
     <tspan fill="#475569">  ·  </tspan>
     <tspan fill="#cbd5e1">Next.js</tspan>
@@ -100,10 +105,10 @@
   </text>
 
   <!-- Right-side compact telemetry card -->
-  <rect x="580" y="34" width="224" height="132" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#1e293b" stroke-width="1" />
+  <rect x="580" y="34" width="224" height="132" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#1e293b" stroke-width="1" />
   <circle cx="598" cy="52" r="3.5" fill="#334155" />
   <circle cx="610" cy="52" r="3.5" fill="#334155" />
-  <circle cx="622" cy="52" r="3.5" fill="#2dd4bf" class="status-dot" />
+  <circle cx="622" cy="52" r="3.5" fill="#2dd4bf" />
   <text x="786" y="55" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">
     profile.ts
   </text>
@@ -119,6 +124,6 @@
     langs: <tspan fill="#cbd5e1">pt-BR · en-US</tspan>
   </text>
   <text x="598" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">
-    portfolio-joao-dias.vercel.app<tspan fill="#2dd4bf" class="cursor-blink">_</tspan>
+    portfolio-joao-dias.vercel.app <tspan fill="#2dd4bf" class="cursor-block">█</tspan>
   </text>
 </svg>
