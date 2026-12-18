@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 200" width="100%" fill="none">
+  <defs>
+    <radialGradient id="tealGlow" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#5eead4" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e293b" opacity="0.85" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="840" height="200" rx="14" fill="#0b1120" />
+  <rect width="840" height="200" rx="14" fill="url(#dotGrid)" opacity="0.55" />
+  <rect width="840" height="200" rx="14" fill="url(#tealGlow)" />
+  <rect x="0.75" y="0.75" width="838.5" height="198.5" rx="13.25" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Top accent bar -->
+  <rect x="36" y="0" width="180" height="2" rx="1" fill="url(#accentLine)" />
+
+  <!-- Status Pill -->
+  <rect x="36" y="30" width="278" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <circle cx="52" cy="43" r="4" fill="#2dd4bf" />
+  <circle cx="52" cy="43" r="7" fill="#2dd4bf" opacity="0.2" />
+  <text x="66" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#5eead4" letter-spacing="0.2">
+    Currently @ Mercado Pago · Brazil
+  </text>
+
+  <!-- Name & Role -->
+  <text x="36" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f1f5f9" letter-spacing="-0.6">
+    João Vitor Aleixo
+  </text>
+  <text x="36" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">
+    Front End Software Engineer · Fintech &amp; Full Stack
+  </text>
+
+  <!-- Bottom Stack Strip -->
+  <line x1="36" y1="150" x2="540" y2="150" stroke="#1e293b" stroke-width="1" />
+  <text x="36" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94a3b8">
+    <tspan fill="#2dd4bf">React</tspan>
+    <tspan fill="#475569">  ·  </tspan>
+    <tspan fill="#cbd5e1">Next.js</tspan>
+    <tspan fill="#475569">  ·  </tspan>
+    <tspan fill="#cbd5e1">TypeScript</tspan>
+    <tspan fill="#475569">  ·  </tspan>
+    <tspan fill="#cbd5e1">Node.js</tspan>
+    <tspan fill="#475569">  ·  </tspan>
+    <tspan fill="#cbd5e1">SSR</tspan>
+    <tspan fill="#475569">  ·  </tspan>
+    <tspan fill="#5eead4">AI-assisted Workflow</tspan>
+  </text>
+
+  <!-- Right-side compact telemetry card -->
+  <rect x="580" y="34" width="224" height="132" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#1e293b" stroke-width="1" />
+  <circle cx="598" cy="52" r="3.5" fill="#334155" />
+  <circle cx="610" cy="52" r="3.5" fill="#334155" />
+  <circle cx="622" cy="52" r="3.5" fill="#2dd4bf" opacity="0.8" />
+  <text x="786" y="55" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">
+    profile.ts
+  </text>
+  <line x1="580" y1="68" x2="804" y2="68" stroke="#1e293b" stroke-width="1" />
+
+  <text x="598" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#94a3b8">
+    since: <tspan fill="#f1f5f9">2021</tspan>
+  </text>
+  <text x="598" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#94a3b8">
+    scale: <tspan fill="#5eead4">millions/day</tspan>
+  </text>
+  <text x="598" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#94a3b8">
+    langs: <tspan fill="#cbd5e1">pt-BR · en-US</tspan>
+  </text>
+  <text x="598" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">
+    portfolio-joao-dias.vercel.app
+  </text>
+</svg>
